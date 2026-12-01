@@ -61,7 +61,7 @@ const (
 func formatForSignature(signature uint32) formatVersion {
 	// TODO(s5i): Map other signatures as they are discovered.
 	switch signature {
-	case 0x439D5A33, 0x6970EFAD:
+	case 0x439D5A33, 0x6970EFAD, 0x6ABBA7CF:
 		return formatV3
 	default:
 		return formatV1

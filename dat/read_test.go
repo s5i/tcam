@@ -85,6 +85,20 @@ func TestRead_Tibiantis(t *testing.T) {
 	}
 }
 
+func TestRead_Tibiantis_6ABBA7CF(t *testing.T) {
+	file := readFile(t, "testdata/Tibiantis_6ABBA7CF.dat")
+
+	if file.Signature != 0x6ABBA7CF {
+		t.Fatalf("Signature = 0x%X, want 0x6ABBA7CF", file.Signature)
+	}
+	if file.ItemCount != 5089 {
+		t.Fatalf("ItemCount = %d, want 5089", file.ItemCount)
+	}
+	if !file.IsStackable(3031) {
+		t.Fatal("gold coin (3031) should be stackable")
+	}
+}
+
 func TestRead_TibiaRelic(t *testing.T) {
 	file := readFile(t, "testdata/TibiaRelic.dat")
 
